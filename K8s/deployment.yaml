@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: ci-cd-ui
+  namespace: ci-cd
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: ci-cd-ui
+
+  template:
+    metadata:
+      labels:
+        app: ci-cd-ui
+
+    spec:
+      containers:
+        - name: ci-cd-ui
+          image: 172.16.10.29:5000/ci-cd-ui:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 80

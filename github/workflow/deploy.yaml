@@ -1,0 +1,24 @@
+name: CI-CD UI Deployment
+
+on:
+  push:
+    branches:
+      - Built
+
+jobs:
+  build-and-deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build and Push React UI
+        run: |
+          sudo docker build -t 172.16.10.29:5000/ci-cd-ui:latest .
+          sudo docker push 172.16.10.29:5000/ci-cd-ui:latest
+
+      - name: Deploy to K3s
+        run: |
+          sudo k3s kubectl apply -f k8s/
+          sudo k3s kubectl rollout restart deployment/ci-cd-ui -n ci-cd
