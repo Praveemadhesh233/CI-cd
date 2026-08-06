@@ -20,5 +20,9 @@ jobs:
 
       - name: Deploy to K3s
         run: |
-          sudo k3s kubectl apply -f k8s/
+          sudo k3s kubectl apply -f K8s/
           sudo k3s kubectl rollout restart deployment/ci-cd-ui -n ci-cd
+
+      - name: Verify Deployment
+        run: |
+          sudo k3s kubectl get all -n ci-cd
