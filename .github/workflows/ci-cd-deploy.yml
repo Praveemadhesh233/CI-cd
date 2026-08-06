@@ -1,0 +1,88 @@
+name: CI-CD UI Deployment
+
+
+on:
+
+  push:
+
+    branches:
+
+      - Built
+
+
+
+jobs:
+
+
+  build-and-deploy:
+
+
+    runs-on: self-hosted
+
+
+
+    steps:
+
+
+    - name: Checkout Code
+
+      uses: actions/checkout@v4
+
+
+
+    - name: Build Docker Image
+
+      run: |
+
+        sudo docker build \
+        -t 172.16.10.29:5000/ci-cd-ui:latest .
+
+
+
+    - name: Push Docker Image
+
+      run: |
+
+        sudo docker push \
+        172.16.10.29:5000/ci-cd-ui:latest
+
+
+
+    - name: Create Namespace
+
+      run: |
+
+        sudo k3s kubectl apply \
+        -f K8s/namespace.yaml
+
+
+
+    - name: Deploy Application
+
+      run: |
+
+        sudo k3s kubectl apply \
+        -f K8s/deployment.yaml
+
+
+        sudo k3s kubectl apply \
+        -f K8s/service.yaml
+
+
+
+    - name: Restart Deployment
+
+      run: |
+
+        sudo k3s kubectl rollout restart \
+        deployment/ci-cd-ui \
+        -n ci-cd
+
+
+
+    - name: Verify Deployment
+
+      run: |
+
+        sudo k3s kubectl get all \
+        -n ci-cd
