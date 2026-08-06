@@ -20,7 +20,40 @@ spec:
     spec:
       containers:
         - name: ci-cd-ui
+
           image: 172.16.10.29:5000/ci-cd-ui:latest
+
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: portfolio-ui
+  namespace: ci-cd
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: portfolio-ui
+
+  template:
+    metadata:
+      labels:
+        app: portfolio-ui
+
+    spec:
+      containers:
+        - name: portfolio-ui
+
+          image: 172.16.10.29:5000/portfolio-ui:latest
+
           imagePullPolicy: Always
 
           ports:

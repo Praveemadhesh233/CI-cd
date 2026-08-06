@@ -18,9 +18,17 @@ jobs:
           sudo docker build -t 172.16.10.29:5000/ci-cd-ui:latest .
           sudo docker push 172.16.10.29:5000/ci-cd-ui:latest
 
-      - name: Deploy to K3s
+      - name: Create Namespace
         run: |
-          sudo k3s kubectl apply -f K8s/
+          sudo k3s kubectl apply -f K8s/namespace.yaml
+
+      - name: Deploy Application to K3s
+        run: |
+          sudo k3s kubectl apply -f K8s/deployment.yaml
+          sudo k3s kubectl apply -f K8s/service.yaml
+
+      - name: Restart Deployment
+        run: |
           sudo k3s kubectl rollout restart deployment/ci-cd-ui -n ci-cd
 
       - name: Verify Deployment
