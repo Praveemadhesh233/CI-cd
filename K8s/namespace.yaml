@@ -3,25 +3,3 @@ kind: Namespace
 
 metadata:
   name: ci-cd
-spec:
-  replicas: 1
-
-  selector:
-    matchLabels:
-      app: portfolio-ui
-
-  template:
-    metadata:
-      labels:
-        app: portfolio-ui
-
-    spec:
-      containers:
-      - name: portfolio-ui
-
-        image: 172.16.10.29:5000/portfolio-ui:latest
-
-        imagePullPolicy: Always
-
-        ports:
-        - containerPort: 80

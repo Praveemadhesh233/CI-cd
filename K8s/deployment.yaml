@@ -41,22 +41,18 @@ metadata:
   name: portfolio-ui
   namespace: ci-cd
 
-
 spec:
   replicas: 1
-
 
   selector:
     matchLabels:
       app: portfolio-ui
-
 
   template:
 
     metadata:
       labels:
         app: portfolio-ui
-
 
     spec:
 
