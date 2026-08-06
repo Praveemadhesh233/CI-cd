@@ -16,7 +16,7 @@ export default function About() {
     },
     {
       icon: <Database className="w-5 h-5 text-cyan-400" />,
-      title: 'Data Engineer & Analyst',
+      title: 'Dta bricks ',
       description: 'Proven capability in engineering ETL streams, optimizing SQL indexing, and deploying pipeline automations.',
     },
     {
