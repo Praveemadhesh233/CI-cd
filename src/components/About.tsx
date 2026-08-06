@@ -6,12 +6,12 @@ export default function About() {
   const highlights = [
     {
       icon: <GraduationCap className="w-5 h-5 text-cyan-400" />,
-      title: 'MCA Graduate',
+      title: 'Master of Computer Applications',
       description: 'Master of Computer Applications degree emphasizing enterprise architectures, distributed databases, and security.',
     },
     {
       icon: <Award className="w-5 h-5 text-blue-400" />,
-      title: 'Databricks Certified',
+      title: 'Data',
       description: 'Professional Data Engineer, Analyst, and Generative AI specialist, validated in big-data transformations.',
     },
     {
